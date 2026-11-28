@@ -2,11 +2,13 @@
 
 import { useActionState, useState } from 'react';
 import { Button } from '@/factory/ui/button';
-import { cn } from '@/factory/ui/cn';
-import { Notice } from '@/components/notice';
+import { Group, Row } from '@/factory/ui/group';
+import { Notice } from '@/factory/ui/notice';
+import { Stepper } from '@/factory/ui/stepper';
 import { createSheetAction, type CreateState } from './actions';
 
-const field = 'w-full rounded-md border border-border bg-accent px-3 py-2 text-foreground placeholder:text-muted-foreground/70';
+/** Borderless input that sits inside a list row, like iOS Settings. */
+const rowInput = 'w-full bg-transparent text-[17px] text-foreground placeholder:text-muted-foreground/70 outline-none';
 const starter = [{ label: 'Bake stall', capacity: 2 }, { label: 'Tidy up', capacity: 1 }];
 
 export function CreateForm() {
@@ -15,48 +17,47 @@ export function CreateForm() {
   const [nextKey, setNextKey] = useState(starter.length);
 
   return (
-    <form action={action} className="space-y-6">
+    <form action={action} className="space-y-8">
       {state.errors.length > 0 && <Notice tone="error">{state.errors.join(' ')}</Notice>}
-      <div className="space-y-2">
-        <label htmlFor="title" className="text-sm font-medium">What is it for?</label>
-        <input id="title" name="title" required maxLength={80} placeholder="Spring fair helpers" className={field} />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-2">
-          <label htmlFor="eventDate" className="text-sm font-medium">Date</label>
-          <input id="eventDate" name="eventDate" type="date" required className={field} />
-        </div>
-        <div className="space-y-2">
-          <label htmlFor="eventTime" className="text-sm font-medium">Time <span className="font-normal text-muted-foreground">(optional)</span></label>
-          <input id="eventTime" name="eventTime" type="time" className={field} />
-        </div>
-      </div>
-      <div className="space-y-2">
-        <label htmlFor="place" className="text-sm font-medium">Where <span className="font-normal text-muted-foreground">(optional)</span></label>
-        <input id="place" name="place" maxLength={80} placeholder="School hall" className={field} />
-      </div>
-      <div className="space-y-2">
-        <label htmlFor="note" className="text-sm font-medium">Note for helpers <span className="font-normal text-muted-foreground">(optional)</span></label>
-        <textarea id="note" name="note" maxLength={500} rows={2} placeholder="Please bring cakes in a labelled tin." className={field} />
-      </div>
 
-      <fieldset className="space-y-3">
-        <legend className="text-sm font-medium">Slots and places</legend>
+      <Group title="Event">
+        <Row><input name="title" required maxLength={80} placeholder="Title, e.g. Spring fair helpers" aria-label="Title" className={`${rowInput} h-7`} /></Row>
+        <Row trailing={<input name="eventDate" type="date" required aria-label="Date" className="bg-transparent text-right text-[17px] text-primary outline-none" />}>
+          <span className="text-[17px]">Date</span>
+        </Row>
+        <Row trailing={<input name="eventTime" type="time" aria-label="Time" className="bg-transparent text-right text-[17px] text-primary outline-none" />}>
+          <span className="text-[17px]">Time</span> <span className="text-[15px] text-muted-foreground">optional</span>
+        </Row>
+        <Row><input name="place" maxLength={80} placeholder="Place (optional)" aria-label="Place" className={`${rowInput} h-7`} /></Row>
+        <Row><textarea name="note" maxLength={500} rows={2} placeholder="Note for helpers (optional)" aria-label="Note for helpers" className={`${rowInput} resize-none py-0.5`} /></Row>
+      </Group>
+
+      <Group title="Slots" footer="Each slot is a job people can sign up for. Set how many people each one needs.">
         {rows.map((row, i) => (
-          <div key={row.key} className="flex items-center gap-2">
-            <input name="slotLabel" aria-label={`Slot ${i + 1} name`} defaultValue={row.label} maxLength={60} placeholder="e.g. Raffle table" className={cn(field, 'min-w-0 flex-1')} />
-            <input name="slotCapacity" aria-label={`Slot ${i + 1} places`} type="number" min={1} max={50} defaultValue={row.capacity} className={cn(field, 'w-20 shrink-0 tabular-nums')} />
-            <button type="button" aria-label={`Remove slot ${i + 1}`} disabled={rows.length === 1}
-              onClick={() => setRows(rows.filter((r) => r.key !== row.key))}
-              className="rounded-md px-2 py-2 text-muted-foreground hover:text-foreground disabled:opacity-30">✕</button>
-          </div>
+          <Row key={row.key} trailing={
+            <div className="flex items-center gap-2">
+              <Stepper name="slotCapacity" label={`Slot ${i + 1} places`} min={1} max={50} defaultValue={row.capacity} />
+              <button type="button" aria-label={`Remove slot ${i + 1}`} disabled={rows.length === 1}
+                onClick={() => setRows(rows.filter((r) => r.key !== row.key))}
+                className="flex size-8 items-center justify-center rounded-full text-destructive transition-opacity hover:bg-destructive/10 disabled:opacity-0">
+                <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" /><rect x="5.5" y="9.1" width="9" height="1.8" rx=".9" fill="#fff" /></svg>
+              </button>
+            </div>
+          }>
+            <input name="slotLabel" aria-label={`Slot ${i + 1} name`} defaultValue={row.label} maxLength={60} placeholder="Slot name" className={`${rowInput} h-7`} />
+          </Row>
         ))}
-        <button type="button" disabled={rows.length >= 30}
-          onClick={() => { setRows([...rows, { label: '', capacity: 1, key: nextKey }]); setNextKey(nextKey + 1); }}
-          className="text-sm font-medium text-primary underline-offset-4 hover:underline disabled:opacity-40">+ Add a slot</button>
-      </fieldset>
+        <Row>
+          <button type="button" disabled={rows.length >= 30}
+            onClick={() => { setRows([...rows, { label: '', capacity: 1, key: nextKey }]); setNextKey(nextKey + 1); }}
+            className="flex items-center gap-2 text-[17px] text-primary disabled:opacity-40">
+            <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" /><path d="M10 5.5v9M5.5 10h9" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            Add Slot
+          </button>
+        </Row>
+      </Group>
 
-      <Button type="submit" disabled={pending} className="w-full py-3 text-base sm:w-auto sm:px-6">{pending ? 'Creating…' : 'Create sheet'}</Button>
+      <Button type="submit" size="lg" disabled={pending} className="w-full">{pending ? 'Creating…' : 'Create Sheet'}</Button>
     </form>
   );
 }

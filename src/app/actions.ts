@@ -23,9 +23,9 @@ export async function createSheetAction(_: CreateState, form: FormData): Promise
 
 export async function claimAction(slug: string, slotId: string, form: FormData) {
   const name = parseName(form.get('name'));
-  if (!name) redirect(`/s/${slug}?error=name&slot=${slotId}#slot-${slotId}`);
+  if (!name) redirect(`/s/${slug}/join/${slotId}?error=name`);
   const result = await claimPlace(db(), slug, slotId, name);
-  if (!result.ok) redirect(`/s/${slug}?error=${result.reason}&slot=${slotId}#slot-${slotId}`);
+  if (!result.ok) redirect(`/s/${slug}/join/${slotId}?error=${result.reason}`);
   redirect(`/s/${slug}/me/${result.token}?joined=1`);
 }
 

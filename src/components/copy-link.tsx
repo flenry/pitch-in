@@ -1,22 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import { buttonVariants } from '@/factory/ui/button';
+import { Row } from '@/factory/ui/group';
 
-export function CopyLink({ label, url, hint }: { label: string; url: string; hint: string }) {
+/** A link as a list row: what it is, the address, and a Copy action. */
+export function CopyLink({ label, url }: { label: string; url: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium">{label}</p>
-      <div className="flex gap-2">
-        <input readOnly value={url} aria-label={label} onFocus={(e) => e.currentTarget.select()}
-          className="min-w-0 flex-1 rounded-md border border-border bg-accent px-3 py-2 font-mono text-sm text-foreground" />
-        <button type="button" className={buttonVariants({ variant: 'outline' })}
-          onClick={async () => { await navigator.clipboard?.writeText(url); setCopied(true); }}>
-          {copied ? 'Copied' : 'Copy'}
-        </button>
-      </div>
-      <p className="text-sm text-muted-foreground">{hint}</p>
-    </div>
+    <Row trailing={
+      <button type="button" className="text-[15px] font-medium text-primary hover:underline underline-offset-4"
+        onClick={async () => { await navigator.clipboard?.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+    }>
+      <p className="text-[15px]">{label}</p>
+      <input readOnly value={url} aria-label={label} onFocus={(e) => e.currentTarget.select()}
+        className="w-full truncate bg-transparent text-[13px] text-muted-foreground outline-none" />
+    </Row>
   );
 }

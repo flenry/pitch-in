@@ -1,27 +1,10 @@
 @import 'tailwindcss';
 @import '../factory/ui/theme.css';
 
-/* Pitch in: a chalkboard-green ground with a warm chalk-yellow for the one thing that matters (taken places, the main action). */
-.dark {
-  --background: #12170f;
-  --foreground: #f2efe4;
-  --muted-foreground: #b4b5a3;
-  --border: #5d6553;
-  --primary: #f1cf63;
-  --primary-foreground: #1d1a0c;
-  --accent: #1c2318;
-  --ring: #f1cf63;
-  --danger: #ff9b84;
-}
-
-@theme inline {
-  --font-serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-}
-
 body {
-  background: var(--background);
+  background: var(--grouped);
   color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-input[type='date'], input[type='time'] { color-scheme: dark; }
+input[type='date'], input[type='time'] { font: inherit; }
+input[type='date']::-webkit-calendar-picker-indicator, input[type='time']::-webkit-calendar-picker-indicator { opacity: 0.5; }

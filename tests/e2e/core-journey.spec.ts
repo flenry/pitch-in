@@ -5,15 +5,15 @@ import { expect, test } from '@playwright/test';
 test('organiser creates a sheet; a parent signs up, swaps and cancels; the organiser sees the list', async ({ page, request }) => {
   const title = `Journey check ${Date.now()}`;
 
-  // G1: create a sheet with two slots.
+  // G1: create a sheet with two slots (the form starts with Bake stall ×2 and Tidy up ×1).
   await page.goto('/');
-  await page.getByLabel('What is it for?').fill(title);
+  await page.getByLabel('Title').fill(title);
   await page.getByLabel('Date').fill('2030-03-14');
   await page.getByLabel('Slot 1 name').fill('Bake stall');
-  await page.getByLabel('Slot 1 places').fill('2');
   await page.getByLabel('Slot 2 name').fill('Tidy up');
-  await page.getByLabel('Slot 2 places').fill('1');
-  await page.getByRole('button', { name: 'Create sheet' }).click();
+  await expect(page.getByRole('group', { name: 'Slot 1 places' }).locator('output')).toHaveText('2');
+  await expect(page.getByRole('group', { name: 'Slot 2 places' }).locator('output')).toHaveText('1');
+  await page.getByRole('button', { name: 'Create Sheet' }).click();
   await expect(page.getByText('Organiser view', { exact: true })).toBeVisible();
   const organiserUrl = page.url().split('?')[0]!;
   const shareUrl = await page.getByLabel('Share link for parents').inputValue();
@@ -22,12 +22,14 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   // G2: a parent claims a place.
   await page.goto(shareUrl);
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
-  await page.getByLabel('Your name for Bake stall').fill('Amira');
-  await page.getByLabel('Your name for Bake stall').press('Enter');
-  await expect(page.getByRole('heading', { name: /Amira, you’re down for Bake stall/ })).toBeVisible();
-  const myUrl = page.url();
+  await page.getByRole('link', { name: 'Sign up for Bake stall' }).click();
+  await page.getByLabel('Your name').fill('Amira');
+  await page.getByRole('button', { name: 'Sign Up' }).click();
+  await expect(page.getByText('Amira, you’re down for')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bake stall' })).toBeVisible();
+  const myUrl = page.url().split('?')[0]!;
   await page.goto(shareUrl);
-  await expect(page.getByText('1 of 2 places left')).toBeVisible();
+  await expect(page.getByText('1 of 2 open')).toBeVisible();
   await expect(page.getByText('Amira', { exact: true })).toBeVisible();
 
   // G6: calendar file.
@@ -35,30 +37,30 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   expect(ics.headers()['content-type']).toContain('text/calendar');
   expect(await ics.text()).toContain('DTSTART;VALUE=DATE:20300314');
 
-  // G4: swap, then cancel.
+  // G4: swap.
   await page.goto(myUrl);
-  await page.getByLabel('Move to').selectOption({ label: 'Tidy up (1 left)' });
-  await page.getByRole('button', { name: 'Swap to this slot' }).click();
-  await expect(page.getByRole('heading', { name: /you’re down for Tidy up/ })).toBeVisible();
+  await page.getByLabel('Move to').selectOption({ label: 'Tidy up (1 open)' });
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(page.getByRole('heading', { name: 'Tidy up' })).toBeVisible();
 
-  // G3: the now-full slot cannot be claimed again (no sign-up form is offered).
+  // G3: the now-full slot offers no sign-up.
   await page.goto(shareUrl);
-  await expect(page.getByLabel('Your name for Tidy up')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Sign up for Tidy up' })).toHaveCount(0);
 
-  // G5: the organiser sees Amira under Tidy up and a wrong key shows nothing.
+  // G5: the organiser sees Amira under Tidy up, and a wrong key shows nothing.
   await page.goto(organiserUrl);
   await expect(page.getByRole('button', { name: 'Remove Amira from Tidy up' })).toBeVisible();
   const wrong = await (await request.get(organiserUrl.replace(/[\w-]{40,}$/, 'x'.repeat(43)))).text();
   expect(wrong).toContain('doesn’t lead anywhere');
   expect(wrong).not.toContain('Amira');
 
+  // G4: cancel.
   await page.goto(myUrl);
-  await page.getByRole('button', { name: /give up my place/ }).click();
+  await page.getByRole('button', { name: 'I Can’t Make It' }).click();
   await expect(page.getByText('Your place has been given up')).toBeVisible();
   await expect(page.getByText('Amira', { exact: true })).toHaveCount(0);
   await expect(page.getByText('3 places still open')).toBeVisible();
 
-  // Health of the running release.
   const health = await request.get('/api/health');
   expect(health.status()).toBe(200);
   expect(await health.json()).toMatchObject({ status: 'ok', commit: expect.stringMatching(/\S/) });
