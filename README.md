@@ -1,6 +1,12 @@
-# pitch-in
+# Pitch in
 
-This starter uses Node 24 (24.13 or newer) and pnpm 10.33.0. If needed, install pnpm with `npm install --global pnpm@10.33.0`.
+Free, ad-free volunteer sign-up sheets for school parents and club organisers: https://pitch-in.cedr1c.dev. Goals, acceptance checks and scope are in [PRODUCT.md](PRODUCT.md).
+
+How it works: an organiser creates a sheet and gets a share link (`/s/<sheet>`) and a private organiser link (`/m/<sheet>/<key>`). A parent claims a place and gets a private link (`/s/<sheet>/me/<key>`) to swap or cancel. Private keys are random 256-bit values stored only as SHA-256 hashes. Claims lock the slot row in Postgres, so a slot is never overbooked.
+
+## Run it
+
+It uses Node 24 (24.13 or newer) and pnpm 10.33.0. If needed, install pnpm with `npm install --global pnpm@10.33.0`.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -23,7 +29,7 @@ Run `pnpm dev` and open <http://localhost:3000>.
 ```sh
 pnpm lint
 pnpm typecheck
-pnpm test
+pnpm test            # unit tests; with DATABASE_URL set, also the Postgres tests (overbooking, swaps, limits)
 pnpm build
 pnpm exec playwright install chromium
 ```
