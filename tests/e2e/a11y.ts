@@ -41,10 +41,11 @@ function focusIndicator(page: Page) {
     const norm = (c: string) => { ctx.fillStyle = '#000'; ctx.fillStyle = c; return ctx.fillStyle; };
     const cs = getComputedStyle(el);
     const outlined = cs.outlineStyle === 'solid' && parseFloat(cs.outlineWidth) >= 2 && norm(cs.outlineColor) === norm(ink);
-    const row = el.closest('[class*="focus-within:shadow"]');
+    const row = el.closest('[class*="shadow-[inset"]');
     const rowShadow = row ? getComputedStyle(row).boxShadow : '';
     const inRow = Boolean(row) && /inset/.test(rowShadow) && rowShadow.includes(norm(ink).startsWith('#') ? (() => { const h = norm(ink); return `rgb(${parseInt(h.slice(1, 3), 16)}, ${parseInt(h.slice(3, 5), 16)}, ${parseInt(h.slice(5, 7), 16)})`; })() : ink);
     const name = (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 32);
+    if (outlined && inRow) return [`two focus indicators (outline and row): ${name}`];
     return outlined || inRow ? [] : [`focus indicator not ink (${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}): ${name}`];
   });
 }
@@ -61,7 +62,7 @@ function audit(page: Page, focusedOnly = false) {
         const cs = getComputedStyle(n);
         const c = rgba(cs.backgroundColor);
         if (c[3] > 0) layers.push(c);
-        const inset = /inset/.test(cs.boxShadow) && n.matches(':focus-within');
+        const inset = /inset/.test(cs.boxShadow);
         if (c[3] >= 1 && !inset) break;
       }
       let [r, g, b] = rgba(getComputedStyle(document.documentElement).backgroundColor).slice(0, 3) as number[];

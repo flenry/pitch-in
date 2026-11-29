@@ -84,9 +84,12 @@
 
 /* One focus style for everything focusable: a 2px ink outline outside the element. Components that sit inside
    list rows turn their own outline off and the row shows an inset ink outline instead (see group.tsx). */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--outline);
-  outline-offset: 3px;
+@layer base {
+  /* In the base layer so utilities (e.g. outline-none on fields inside list rows) can override it. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--outline);
+    outline-offset: 3px;
+  }
 }
 
 body {
