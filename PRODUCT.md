@@ -20,7 +20,8 @@ Live: https://pitch-in.cedr1c.dev
 - G2: On the share link, press **Sign up** on "Bake stall", enter "Amira", confirm. The personal page says Amira is signed up for "Bake stall"; the share page now shows "Bake stall" with 1 place left and Amira's name.
 - G3: Fill "Tidy up" (1 place), then try to claim it again: the page says the slot is full and nobody is added. An automated test fires 10 simultaneous claims at a 3-place slot against a real Postgres: exactly 3 succeed.
 - G4: From Amira's personal link, swap to "Tidy up" when it has room: she moves and "Bake stall" regains a place. Cancel: her name disappears and the place is free again.
-- G5: The organiser link lists every sign-up per slot and **Remove** deletes one. A wrong organiser token or personal token shows "This link doesn’t lead anywhere" and no names.
+- G5: The organiser link lists every sign-up per slot and **Remove** deletes one. A wrong or retired organiser or personal link returns HTTP 404 with the "This link doesn’t lead anywhere" page and no names, with or without JavaScript.
+- Accessibility (all goals): every screen of the core journey passes the hosted gate in light and dark, at rest and focused: text at least 4.5:1, controls at least 44px.
 - G6: The share page has **Add to calendar**; it downloads a valid `text/calendar` file with the event title and date.
 - G7: The 11th sheet created within an hour from one address is refused with a clear message; an automated test covers the limit.
 

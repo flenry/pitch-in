@@ -9,7 +9,7 @@ export function Stepper({ name, label, min = 1, max = 99, defaultValue = 1, clas
 }) {
   const [value, setValue] = useState(defaultValue);
   const step = (d: number) => setValue((v) => Math.min(max, Math.max(min, v + d)));
-  const button = 'flex size-11 items-center justify-center rounded-full text-[19px] font-bold leading-none text-foreground transition-colors hover:bg-fill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/70 disabled:opacity-25';
+  const button = 'flex size-11 items-center justify-center rounded-full text-[19px] font-bold leading-none text-foreground transition-colors hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-outline disabled:opacity-25';
   return (
     <div className={cn('inline-flex h-12 items-center gap-0 rounded-full border-2 border-outline bg-surface px-0.5', className)} role="group" aria-label={label}>
       <button type="button" className={button} onClick={() => step(-1)} disabled={value <= min} aria-label={`Fewer ${label.toLowerCase()}`}>−</button>

@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react';
 import { cn } from './cn';
 
-/** Text fields: white, ink outline, 44px+, 17px text so iOS never zooms; sunflower focus ring. */
+/** Text fields: white, ink outline, 44px+, 17px text so iOS never zooms; ink focus outline outside the field. */
 export const fieldClass =
-  'block w-full rounded-[14px] border-2 border-outline bg-surface px-3.5 text-[17px] text-foreground placeholder:text-muted-foreground outline-none transition-shadow focus:ring-4 focus:ring-ring/70 disabled:opacity-50';
+  'block w-full rounded-[14px] border-2 border-outline bg-surface px-3.5 text-[17px] text-foreground placeholder:text-muted-foreground outline-none transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline disabled:opacity-50';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cn(fieldClass, 'h-12', className)} {...props} />;

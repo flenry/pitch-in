@@ -23,8 +23,8 @@ export function Group({ title, footer, className, children, ...props }: Omit<Com
 /** One row: content on the left, an optional trailing detail or control on the right. */
 export function Row({ className, trailing, children, ...props }: ComponentProps<'div'> & { trailing?: ReactNode }) {
   return (
-    // focus-within: a row holding the focused field turns sunflower-tinted, so keyboard focus is always visible.
-    <div className={cn('flex min-h-13 items-center gap-3 px-4 py-3 transition-colors focus-within:bg-highlight/30', className)} {...props}>
+    // A row holding the focused field gets an inset ink outline: visible focus that never lowers text contrast.
+    <div className={cn('flex min-h-13 items-center gap-3 px-4 py-3 focus-within:shadow-[inset_0_0_0_2px_var(--outline)]', className)} {...props}>
       <div className="min-w-0 flex-1">{children}</div>
       {trailing ? <div className="shrink-0">{trailing}</div> : null}
     </div>

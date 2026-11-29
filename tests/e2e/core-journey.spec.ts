@@ -18,7 +18,7 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   await page.getByRole('button', { name: 'Create Sheet' }).click();
   await expect(page.getByText('Organiser view', { exact: true })).toBeVisible();
   const organiserUrl = page.url().split('?')[0]!;
-  const shareUrl = await page.getByLabel('Share link for parents').inputValue();
+  const shareUrl = (await page.locator('[data-link="Share link for parents"]').textContent())!.trim();
   expect(organiserUrl).toMatch(/\/m\/[a-z0-9]+\/[\w-]{40,}/);
   await expectAccessible(page, 'organiser');
 
@@ -28,6 +28,10 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   await expectAccessible(page, 'share');
   await page.getByRole('link', { name: 'Sign up for Bake stall' }).click();
   await expectAccessible(page, 'join');
+  await page.getByLabel('Your name').fill('   ');
+  await page.getByRole('button', { name: 'Sign Up' }).click();
+  await expect(page.getByText('Please type your name')).toBeVisible();
+  await expectAccessible(page, 'join with error');
   await page.getByLabel('Your name').fill('Amira');
   await page.getByRole('button', { name: 'Sign Up' }).click();
   await expect(page.getByText('Amira, you’re down for')).toBeVisible();
@@ -79,6 +83,10 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   await plain.goto(benUrl);
   await plain.getByRole('button', { name: 'I Can’t Make It' }).click();
   await expect(plain.getByText('Your place has been given up')).toBeVisible();
+  // A retired private link shows the not-found page as plain HTML (no JavaScript) with HTTP 404.
+  const retired = await plain.goto(benUrl);
+  expect(retired?.status()).toBe(404);
+  await expect(plain.getByText('This link doesn’t lead anywhere.')).toBeVisible();
   await noScript.close();
   await page.reload();
   await expect(page.getByText('3 places still open')).toBeVisible();

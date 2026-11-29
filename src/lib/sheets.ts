@@ -166,3 +166,21 @@ export async function removeSignup(db: Db, slug: string, manageToken: string, si
   const deleted = await db.delete(signups).where(eq(signups.id, signupId)).returning({ id: signups.id });
   return deleted.length === 1;
 }
+
+/** Cheap existence check for a public or private link, used before rendering (see src/proxy.ts). */
+export async function linkExists(db: Db, link: { slug: string; manageToken?: string; signupToken?: string; slotId?: string }): Promise<boolean> {
+  if (link.manageToken !== undefined) {
+    const [row] = await db.select({ id: sheets.id }).from(sheets)
+      .where(and(eq(sheets.slug, link.slug), eq(sheets.manageTokenHash, hashToken(link.manageToken)))).limit(1);
+    return Boolean(row);
+  }
+  if (link.signupToken !== undefined) return (await findSignup(db, link.slug, link.signupToken)) !== null;
+  if (link.slotId !== undefined) {
+    if (!isUuid(link.slotId)) return false;
+    const [row] = await db.select({ id: slots.id }).from(slots).innerJoin(sheets, eq(slots.sheetId, sheets.id))
+      .where(and(eq(sheets.slug, link.slug), eq(slots.id, link.slotId))).limit(1);
+    return Boolean(row);
+  }
+  const [row] = await db.select({ id: sheets.id }).from(sheets).where(eq(sheets.slug, link.slug)).limit(1);
+  return Boolean(row);
+}
