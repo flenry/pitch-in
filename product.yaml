@@ -1,5 +1,5 @@
 name: pitch-in
-description: A Next.js starter for pitch-in
+description: Free, ad-free volunteer sign-up sheets for school parents and club organisers
 stack:
   web: next
   backend: next
