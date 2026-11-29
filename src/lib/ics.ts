@@ -21,9 +21,13 @@ function nextDay(date: string): string {
 export function sheetCalendar(sheet: CalendarSheet, shareUrl: string, now = new Date()): string {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//pitch-in//sign-up sheets//EN', 'BEGIN:VEVENT', `UID:${sheet.slug}@pitch-in.cedr1c.dev`, `DTSTAMP:${stamp(now)}`];
   if (sheet.eventTime) {
+    // Floating local times; arithmetic in UTC only to carry a late start past midnight. Default block: 2 hours.
     const [h, m] = sheet.eventTime.split(':').map(Number) as [number, number];
-    const end = `${String(Math.min(h + 2, 23)).padStart(2, '0')}${String(m).padStart(2, '0')}00`;
-    lines.push(`DTSTART:${compactDate(sheet.eventDate)}T${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}00`, `DTEND:${compactDate(sheet.eventDate)}T${end}`);
+    const start = new Date(`${sheet.eventDate}T00:00:00Z`);
+    start.setUTCHours(h, m, 0, 0);
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    const local = (d: Date) => d.toISOString().slice(0, 19).replace(/[-:]/g, '');
+    lines.push(`DTSTART:${local(start)}`, `DTEND:${local(end)}`);
   } else {
     lines.push(`DTSTART;VALUE=DATE:${compactDate(sheet.eventDate)}`, `DTEND;VALUE=DATE:${compactDate(nextDay(sheet.eventDate))}`);
   }

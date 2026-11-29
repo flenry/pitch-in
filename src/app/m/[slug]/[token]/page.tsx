@@ -32,7 +32,7 @@ export default async function Organiser({ params, searchParams }: Props) {
       <Page>
         <div className="mx-auto max-w-[560px] space-y-8">
           <section>
-            <p className="text-[14px] font-bold text-primary">Organiser view</p>
+            <p className="text-[14px] font-bold text-link">Organiser view</p>
             <h1 className="mt-1 text-[34px] leading-tight font-extrabold tracking-[-0.025em] [overflow-wrap:anywhere]">{sheet.title}</h1>
             <p className="mt-2 text-[17px] text-muted-foreground">{eventLine(sheet)}</p>
             <div className="mt-5">
@@ -63,7 +63,7 @@ export default async function Organiser({ params, searchParams }: Props) {
             </Group>
           ))}
 
-          <div className="text-center"><Link className="text-[15px] text-primary hover:underline underline-offset-4" href={`/s/${slug}`}>Open the Parents’ View</Link></div>
+          <div className="text-center"><Link className="text-[15px] text-link hover:underline underline-offset-4" href={`/s/${slug}`}>Open the Parents’ View</Link></div>
         </div>
       </Page>
     </>

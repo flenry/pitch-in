@@ -1,5 +1,5 @@
 /* Factory house theme "Sunday" (see DESIGN.md): cream ground, bold ink outlines with offset shadows,
-   tomato for actions, sunflower for highlights, rounded heavy type. Light by default; dark follows the device. */
+   tomato for actions (ink text on tomato, deeper tomato for text links: both >= 4.5:1), sunflower for highlights, rounded heavy type. Light by default; dark follows the device. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -8,6 +8,7 @@
   --color-outline: var(--outline);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
   --color-highlight: var(--highlight);
   --color-accent: var(--accent);
   --color-ring: var(--ring);
@@ -29,7 +30,8 @@
   --border: #ead8bf;
   --outline: #2b1d12;
   --primary: #ff5a36;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #2b1d12;
+  --link: #c8321a;
   --highlight: #ffc93c;
   --accent: #fbeedb;
   --ring: #ffc93c;
@@ -48,7 +50,8 @@
     --border: #3e3027;
     --outline: #f3e2cc;
     --primary: #ff6a47;
-    --primary-foreground: #ffffff;
+    --primary-foreground: #2b1d12;
+    --link: #ff6a47;
     --highlight: #ffc93c;
     --accent: #2a1f18;
     --ring: #ffc93c;
@@ -67,7 +70,8 @@
   --border: #3e3027;
   --outline: #f3e2cc;
   --primary: #ff6a47;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #2b1d12;
+  --link: #ff6a47;
   --highlight: #ffc93c;
   --accent: #2a1f18;
   --ring: #ffc93c;

@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from './cn';
 
-/** Sunday buttons: outlined pills with an offset shadow that press flat. One primary (tomato) per screen. */
+/** Sunday buttons (every size is at least 44px tall): outlined pills with an offset shadow that press flat. One primary (tomato) per screen. */
 export const buttonVariants = cva(
   'inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-[transform,box-shadow,background-color] duration-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-40',
   {
@@ -10,21 +10,21 @@ export const buttonVariants = cva(
       variant: {
         primary: 'border-2 border-outline bg-primary text-primary-foreground shadow-pop-sm hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
         secondary: 'border-2 border-outline bg-surface text-foreground shadow-pop-sm hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
-        plain: 'text-primary underline-offset-4 hover:underline',
+        plain: 'text-link underline-offset-4 hover:underline',
         destructive: 'text-destructive underline-offset-4 hover:underline',
         /** 0.1 names, kept for callers. */
         outline: 'border-2 border-outline bg-surface text-foreground shadow-pop-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
         default: 'border-2 border-outline bg-primary text-primary-foreground shadow-pop-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
       },
       size: {
-        sm: 'h-8 px-3.5 text-[13px]',
-        md: 'h-11 px-5 text-[15px]',
+        sm: 'h-11 px-4 text-[15px]',
+        md: 'h-12 px-5 text-[16px]',
         lg: 'h-13 px-6 text-[17px]',
       },
     },
     compoundVariants: [
-      { variant: 'plain', className: 'h-auto px-0' },
-      { variant: 'destructive', className: 'h-auto px-0' },
+      { variant: 'plain', className: 'h-auto min-h-11 px-0' },
+      { variant: 'destructive', className: 'h-auto min-h-11 px-0' },
     ],
     defaultVariants: { variant: 'primary', size: 'md' },
   },

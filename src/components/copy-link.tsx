@@ -8,7 +8,7 @@ export function CopyLink({ label, url }: { label: string; url: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <Row trailing={
-      <button type="button" className="text-[15px] font-medium text-primary hover:underline underline-offset-4"
+      <button type="button" className="min-h-11 px-2 text-[15px] font-bold text-link hover:underline underline-offset-4"
         onClick={async () => { await navigator.clipboard?.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>
         {copied ? 'Copied' : 'Copy'}
       </button>

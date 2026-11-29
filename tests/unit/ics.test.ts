@@ -18,4 +18,10 @@ describe('calendar file', () => {
     expect(ics).toContain('DTSTART:20270314T093000\r\n');
     expect(ics).toContain('DTEND:20270314T113000\r\n');
   });
+
+  it('rolls a late start into the next day so the end is always after the start', () => {
+    const ics = sheetCalendar({ slug: 'abc', title: 'Late', eventDate: '2030-12-31', eventTime: '23:30:00', place: null, note: null }, 'https://x/s/abc', new Date('2027-01-01T00:00:00Z'));
+    expect(ics).toContain('DTSTART:20301231T233000\r\n');
+    expect(ics).toContain('DTEND:20310101T013000\r\n');
+  });
 });

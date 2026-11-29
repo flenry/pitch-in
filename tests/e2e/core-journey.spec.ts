@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // Core journey (PRODUCT.md): runs against the candidate release and the live site. Each run creates its own
 // sheet, so reruns never collide. Sheet creation is limited per address, so keep sheet creation to one per run.
-test('organiser creates a sheet; a parent signs up, swaps and cancels; the organiser sees the list', async ({ page, request }) => {
+test('organiser creates a sheet; a parent signs up, swaps and cancels; the organiser sees the list', async ({ page, request, browser }) => {
   const title = `Journey check ${Date.now()}`;
 
   // G1: create a sheet with two slots (the form starts with Bake stall ×2 and Tidy up ×1).
@@ -32,6 +32,17 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   await expect(page.getByText('1 of 2 open')).toBeVisible();
   await expect(page.getByText('Amira', { exact: true })).toBeVisible();
 
+  // G2 without JavaScript (first-release scope): a second parent signs up with plain HTML forms.
+  // Regression: a no-referrer policy made browsers post `Origin: null`, which Next.js rejected with HTTP 500.
+  const noScript = await browser.newContext({ javaScriptEnabled: false, baseURL: new URL(shareUrl).origin });
+  const plain = await noScript.newPage();
+  await plain.goto(shareUrl);
+  await plain.getByRole('link', { name: 'Sign up for Bake stall' }).click();
+  await plain.getByLabel('Your name').fill('Ben');
+  await plain.getByRole('button', { name: 'Sign Up' }).click();
+  await expect(plain.getByText('Ben, you’re down for')).toBeVisible();
+  const benUrl = plain.url().split('?')[0]!;
+
   // G6: calendar file.
   const ics = await request.get(`${shareUrl}/calendar.ics`);
   expect(ics.headers()['content-type']).toContain('text/calendar');
@@ -59,6 +70,11 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   await page.getByRole('button', { name: 'I Can’t Make It' }).click();
   await expect(page.getByText('Your place has been given up')).toBeVisible();
   await expect(page.getByText('Amira', { exact: true })).toHaveCount(0);
+  await plain.goto(benUrl);
+  await plain.getByRole('button', { name: 'I Can’t Make It' }).click();
+  await expect(plain.getByText('Your place has been given up')).toBeVisible();
+  await noScript.close();
+  await page.reload();
   await expect(page.getByText('3 places still open')).toBeVisible();
 
   const health = await request.get('/api/health');

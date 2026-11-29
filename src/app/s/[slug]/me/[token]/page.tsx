@@ -68,8 +68,8 @@ export default async function MyPlace({ params, searchParams }: Props) {
           </Group>
 
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
-            <Link className="text-primary hover:underline underline-offset-4" href={`/s/${slug}`}>See the Whole Sheet</Link>
-            <a className="text-primary hover:underline underline-offset-4" href={`/s/${slug}/calendar.ics`} download>Add to Calendar</a>
+            <Link className="text-link hover:underline underline-offset-4" href={`/s/${slug}`}>See the Whole Sheet</Link>
+            <a className="text-link hover:underline underline-offset-4" href={`/s/${slug}/calendar.ics`} download>Add to Calendar</a>
           </div>
         </div>
       </Page>
