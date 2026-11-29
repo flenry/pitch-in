@@ -32,8 +32,8 @@ export default async function Organiser({ params, searchParams }: Props) {
       <Page>
         <div className="mx-auto max-w-[560px] space-y-8">
           <section>
-            <p className="text-[13px] font-medium uppercase tracking-wide text-muted-foreground">Organiser view</p>
-            <h1 className="mt-1 text-[34px] leading-tight font-semibold tracking-[-0.025em] [overflow-wrap:anywhere]">{sheet.title}</h1>
+            <p className="text-[14px] font-bold text-primary">Organiser view</p>
+            <h1 className="mt-1 text-[34px] leading-tight font-extrabold tracking-[-0.025em] [overflow-wrap:anywhere]">{sheet.title}</h1>
             <p className="mt-2 text-[17px] text-muted-foreground">{eventLine(sheet)}</p>
             <div className="mt-5">
               <div className="flex justify-between text-[15px]"><span>{filled} of {places} places filled</span><span className="text-muted-foreground tabular-nums">{places ? Math.round((filled / places) * 100) : 0}%</span></div>

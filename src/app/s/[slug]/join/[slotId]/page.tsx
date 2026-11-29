@@ -35,7 +35,7 @@ export default async function JoinSlot({ params, searchParams }: Props) {
       <Page>
         <div className="mx-auto max-w-[420px]">
           <Link href={`/s/${slug}`} className="text-[15px] text-primary hover:underline underline-offset-4">‹ {sheet.title}</Link>
-          <h1 className="mt-6 text-[34px] leading-tight font-semibold tracking-[-0.025em] [overflow-wrap:anywhere]">{slot.label}</h1>
+          <h1 className="mt-6 text-[34px] leading-tight font-extrabold tracking-[-0.025em] [overflow-wrap:anywhere]">{slot.label}</h1>
           <p className="mt-2 text-[17px] text-muted-foreground">{eventLine(sheet)}</p>
           {error && errors[error] && <Notice tone="error" className="mt-6">{errors[error]}</Notice>}
           {full ? (
@@ -44,7 +44,7 @@ export default async function JoinSlot({ params, searchParams }: Props) {
             <form action={claimAction.bind(null, slug, slot.id)} className="mt-8 space-y-5">
               <div>
                 <Label htmlFor="name">Your name</Label>
-                <Input id="name" name="name" required maxLength={40} autoComplete="name" autoFocus placeholder="e.g. Amira K." className="bg-surface" />
+                <Input id="name" name="name" required maxLength={40} autoComplete="name" autoFocus placeholder="e.g. Amira K." />
                 <p className="mt-2 text-[13px] text-muted-foreground">Shown on the sheet so others know who’s coming.</p>
               </div>
               <Button type="submit" size="lg" className="w-full">Sign Up</Button>

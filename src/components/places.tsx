@@ -1,4 +1,4 @@
-/** Places as a row of dots (filled = taken) with the count. Large slots show only the count. */
+/** Places as outlined dots (sunflower = taken) with the count. Large slots show only the count. */
 export function Places({ taken, capacity }: { taken: number; capacity: number }) {
   const left = capacity - taken;
   return (
@@ -6,11 +6,11 @@ export function Places({ taken, capacity }: { taken: number; capacity: number })
       {capacity <= 10 ? (
         <span className="flex gap-[3px]" aria-hidden="true">
           {Array.from({ length: capacity }, (_, i) => (
-            <span key={i} className={`size-[7px] rounded-full ${i < taken ? 'bg-primary' : 'bg-fill ring-1 ring-inset ring-border'}`} />
+            <span key={i} className={`size-[9px] rounded-full border-[1.5px] border-outline ${i < taken ? 'bg-highlight' : 'bg-surface'}`} />
           ))}
         </span>
       ) : null}
-      <span className={`text-[15px] tabular-nums ${left === 0 ? 'text-muted-foreground' : 'text-foreground'}`}>
+      <span className={`text-[14px] font-medium tabular-nums ${left === 0 ? 'text-muted-foreground' : 'text-foreground'}`}>
         {left === 0 ? 'Full' : `${left} of ${capacity} open`}
       </span>
     </span>

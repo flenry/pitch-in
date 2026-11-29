@@ -2,27 +2,30 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { cn } from './cn';
 
-/** Pill buttons in the Apple style: one primary per screen, secondary as a grey fill, plain as text. */
+/** Sunday buttons: outlined pills with an offset shadow that press flat. One primary (tomato) per screen. */
 export const buttonVariants = cva(
-  'inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-[background-color,opacity,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-40',
+  'inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-[transform,box-shadow,background-color] duration-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-40',
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        secondary: 'bg-fill text-foreground hover:bg-fill/70',
-        plain: 'text-primary hover:underline underline-offset-4',
-        destructive: 'text-destructive hover:bg-destructive/10',
-        /** Kept for 0.1 callers; renders like secondary. */
-        outline: 'bg-fill text-foreground hover:bg-fill/70',
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        primary: 'border-2 border-outline bg-primary text-primary-foreground shadow-pop-sm hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+        secondary: 'border-2 border-outline bg-surface text-foreground shadow-pop-sm hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+        plain: 'text-primary underline-offset-4 hover:underline',
+        destructive: 'text-destructive underline-offset-4 hover:underline',
+        /** 0.1 names, kept for callers. */
+        outline: 'border-2 border-outline bg-surface text-foreground shadow-pop-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+        default: 'border-2 border-outline bg-primary text-primary-foreground shadow-pop-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
       },
       size: {
         sm: 'h-8 px-3.5 text-[13px]',
         md: 'h-11 px-5 text-[15px]',
-        lg: 'h-12 px-6 text-[17px]',
+        lg: 'h-13 px-6 text-[17px]',
       },
     },
-    compoundVariants: [{ variant: 'plain', className: 'h-auto px-0' }],
+    compoundVariants: [
+      { variant: 'plain', className: 'h-auto px-0' },
+      { variant: 'destructive', className: 'h-auto px-0' },
+    ],
     defaultVariants: { variant: 'primary', size: 'md' },
   },
 );

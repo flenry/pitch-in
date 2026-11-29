@@ -34,9 +34,9 @@ export default async function MyPlace({ params, searchParams }: Props) {
       <Page>
         <div className="mx-auto max-w-[520px] space-y-8">
           <section className="text-center">
-            <svg viewBox="0 0 56 56" className="mx-auto size-14 text-success" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="currentColor" /><path d="M17 29l7.5 7.5L40 21" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg viewBox="0 0 60 60" className="mx-auto size-16" aria-hidden="true"><circle cx="31" cy="31" r="27" fill="var(--outline)" /><circle cx="28" cy="28" r="27" fill="var(--highlight)" stroke="var(--outline)" strokeWidth="2.5" /><path d="M17 29l7.5 7.5L40 21" fill="none" stroke="#2b1d12" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <p className="mt-5 text-[17px] text-muted-foreground">{signup.name}, you’re down for</p>
-            <h1 className="mt-1 text-[34px] leading-tight font-semibold tracking-[-0.025em] [overflow-wrap:anywhere]">{current.label}</h1>
+            <h1 className="mt-1 text-[34px] leading-tight font-extrabold tracking-[-0.025em] [overflow-wrap:anywhere]">{current.label}</h1>
             <p className="mt-2 text-[17px] text-muted-foreground">{sheet.title} · {eventLine(sheet)}</p>
           </section>
 

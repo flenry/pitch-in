@@ -1,11 +1,14 @@
-/* Factory UI tokens: clean, Apple-centric (see DESIGN.md in the factory). Light by default; dark follows the device. */
+/* Factory house theme "Sunday" (see DESIGN.md): cream ground, bold ink outlines with offset shadows,
+   tomato for actions, sunflower for highlights, rounded heavy type. Light by default; dark follows the device. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-outline: var(--outline);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
   --color-accent: var(--accent);
   --color-ring: var(--ring);
   --color-grouped: var(--grouped);
@@ -13,58 +16,66 @@
   --color-fill: var(--fill);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Inter, 'Segoe UI', sans-serif;
+  --font-sans: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --shadow-pop: 3px 3px 0 var(--outline);
+  --shadow-pop-sm: 2px 2px 0 var(--outline);
 }
 
 :root {
   color-scheme: light dark;
-  --background: #ffffff;
-  --foreground: #1d1d1f;
-  --muted-foreground: #6e6e73;
-  --border: #d2d2d7;
-  --primary: #0071e3;
+  --background: #fff8ec;
+  --foreground: #2b1d12;
+  --muted-foreground: #7a6656;
+  --border: #ead8bf;
+  --outline: #2b1d12;
+  --primary: #ff5a36;
   --primary-foreground: #ffffff;
-  --accent: #f5f5f7;
-  --ring: #0071e3;
-  --grouped: #f5f5f7;
+  --highlight: #ffc93c;
+  --accent: #fbeedb;
+  --ring: #ffc93c;
+  --grouped: #fff8ec;
   --surface: #ffffff;
-  --fill: #f0f0f2;
-  --destructive: #e30000;
-  --success: #248a3d;
+  --fill: #fbeedb;
+  --destructive: #d92d20;
+  --success: #1f8a4c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --background: #000000;
-    --foreground: #f5f5f7;
-    --muted-foreground: #a1a1a6;
-    --border: #38383a;
-    --primary: #2997ff;
+    --background: #1b1410;
+    --foreground: #fff3e3;
+    --muted-foreground: #bda896;
+    --border: #3e3027;
+    --outline: #f3e2cc;
+    --primary: #ff6a47;
     --primary-foreground: #ffffff;
-    --accent: #1c1c1e;
-    --ring: #2997ff;
-    --grouped: #000000;
-    --surface: #1c1c1e;
-    --fill: #2c2c2e;
-    --destructive: #ff453a;
-    --success: #30d158;
+    --highlight: #ffc93c;
+    --accent: #2a1f18;
+    --ring: #ffc93c;
+    --grouped: #1b1410;
+    --surface: #261c16;
+    --fill: #33261d;
+    --destructive: #ff6b5e;
+    --success: #4cc27b;
   }
 }
 
 :root.dark {
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --muted-foreground: #a1a1a6;
-  --border: #38383a;
-  --primary: #2997ff;
+  --background: #1b1410;
+  --foreground: #fff3e3;
+  --muted-foreground: #bda896;
+  --border: #3e3027;
+  --outline: #f3e2cc;
+  --primary: #ff6a47;
   --primary-foreground: #ffffff;
-  --accent: #1c1c1e;
-  --ring: #2997ff;
-  --grouped: #000000;
-  --surface: #1c1c1e;
-  --fill: #2c2c2e;
-  --destructive: #ff453a;
-  --success: #30d158;
+  --highlight: #ffc93c;
+  --accent: #2a1f18;
+  --ring: #ffc93c;
+  --grouped: #1b1410;
+  --surface: #261c16;
+  --fill: #33261d;
+  --destructive: #ff6b5e;
+  --success: #4cc27b;
 }
 
 body {
