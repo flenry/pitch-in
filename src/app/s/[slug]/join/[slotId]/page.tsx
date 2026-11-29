@@ -34,12 +34,12 @@ export default async function JoinSlot({ params, searchParams }: Props) {
       <Header />
       <Page>
         <div className="mx-auto max-w-[420px]">
-          <Link href={`/s/${slug}`} className="text-[15px] text-link hover:underline underline-offset-4">‹ {sheet.title}</Link>
+          <Link href={`/s/${slug}`} className="inline-flex min-h-11 items-center text-[15px] text-link hover:underline underline-offset-4">‹ {sheet.title}</Link>
           <h1 className="mt-6 text-[34px] leading-tight font-extrabold tracking-[-0.025em] [overflow-wrap:anywhere]">{slot.label}</h1>
           <p className="mt-2 text-[17px] text-muted-foreground">{eventLine(sheet)}</p>
           {error && errors[error] && <Notice tone="error" className="mt-6">{errors[error]}</Notice>}
           {full ? (
-            <Notice className="mt-8">This slot is full. <Link href={`/s/${slug}`} className="text-link">Pick another one</Link>.</Notice>
+            <Notice className="mt-8">This slot is full. <Link href={`/s/${slug}`} className="inline-flex min-h-11 items-center text-link">Pick another one</Link>.</Notice>
           ) : (
             <form action={claimAction.bind(null, slug, slot.id)} className="mt-8 space-y-5">
               <div>

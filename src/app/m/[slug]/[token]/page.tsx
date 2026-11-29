@@ -54,7 +54,7 @@ export default async function Organiser({ params, searchParams }: Props) {
               {slot.signups.length === 0 ? <Row><span className="text-[15px] text-muted-foreground">Nobody yet</span></Row> : slot.signups.map((s) => (
                 <Row key={s.id} trailing={
                   <form action={removeAction.bind(null, slug, token, s.id)}>
-                    <button type="submit" aria-label={`Remove ${s.name} from ${slot.label}`} className="text-[15px] text-destructive hover:underline underline-offset-4">Remove</button>
+                    <button type="submit" aria-label={`Remove ${s.name} from ${slot.label}`} className="inline-flex min-h-11 items-center text-[15px] text-destructive hover:underline underline-offset-4">Remove</button>
                   </form>
                 }>
                   <span className="text-[17px] [overflow-wrap:anywhere]">{s.name}</span>
@@ -63,7 +63,7 @@ export default async function Organiser({ params, searchParams }: Props) {
             </Group>
           ))}
 
-          <div className="text-center"><Link className="text-[15px] text-link hover:underline underline-offset-4" href={`/s/${slug}`}>Open the Parents’ View</Link></div>
+          <div className="text-center"><Link className="inline-flex min-h-11 items-center inline-flex min-h-11 items-center text-[15px] text-link hover:underline underline-offset-4" href={`/s/${slug}`}>Open the Parents’ View</Link></div>
         </div>
       </Page>
     </>

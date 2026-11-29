@@ -62,14 +62,14 @@ export default async function MyPlace({ params, searchParams }: Props) {
             ) : <Row><span className="text-[15px] text-muted-foreground">Every other slot is full right now.</span></Row>}
             <Row>
               <form action={cancelAction.bind(null, slug, token)}>
-                <button type="submit" className="text-[17px] text-destructive hover:underline underline-offset-4">I Can’t Make It</button>
+                <button type="submit" className="inline-flex min-h-11 items-center text-[17px] text-destructive hover:underline underline-offset-4">I Can’t Make It</button>
               </form>
             </Row>
           </Group>
 
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
-            <Link className="text-link hover:underline underline-offset-4" href={`/s/${slug}`}>See the Whole Sheet</Link>
-            <a className="text-link hover:underline underline-offset-4" href={`/s/${slug}/calendar.ics`} download>Add to Calendar</a>
+            <Link className="inline-flex min-h-11 items-center text-link hover:underline underline-offset-4" href={`/s/${slug}`}>See the Whole Sheet</Link>
+            <a className="inline-flex min-h-11 items-center text-link hover:underline underline-offset-4" href={`/s/${slug}/calendar.ics`} download>Add to Calendar</a>
           </div>
         </div>
       </Page>

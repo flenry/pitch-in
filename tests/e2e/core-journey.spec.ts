@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectAccessible } from './a11y';
 
 // Core journey (PRODUCT.md): runs against the candidate release and the live site. Each run creates its own
 // sheet, so reruns never collide. Sheet creation is limited per address, so keep sheet creation to one per run.
@@ -7,6 +8,7 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
 
   // G1: create a sheet with two slots (the form starts with Bake stall ×2 and Tidy up ×1).
   await page.goto('/');
+  await expectAccessible(page, 'create');
   await page.getByLabel('Title').fill(title);
   await page.getByLabel('Date').fill('2030-03-14');
   await page.getByLabel('Slot 1 name').fill('Bake stall');
@@ -18,15 +20,19 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
   const organiserUrl = page.url().split('?')[0]!;
   const shareUrl = await page.getByLabel('Share link for parents').inputValue();
   expect(organiserUrl).toMatch(/\/m\/[a-z0-9]+\/[\w-]{40,}/);
+  await expectAccessible(page, 'organiser');
 
   // G2: a parent claims a place.
   await page.goto(shareUrl);
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  await expectAccessible(page, 'share');
   await page.getByRole('link', { name: 'Sign up for Bake stall' }).click();
+  await expectAccessible(page, 'join');
   await page.getByLabel('Your name').fill('Amira');
   await page.getByRole('button', { name: 'Sign Up' }).click();
   await expect(page.getByText('Amira, you’re down for')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Bake stall' })).toBeVisible();
+  await expectAccessible(page, 'my place');
   const myUrl = page.url().split('?')[0]!;
   await page.goto(shareUrl);
   await expect(page.getByText('1 of 2 open')).toBeVisible();

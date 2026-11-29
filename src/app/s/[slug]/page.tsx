@@ -36,7 +36,7 @@ export default async function SheetPage({ params, searchParams }: Props) {
           {sheet.note && <p className="mt-4 max-w-[60ch] text-[17px] whitespace-pre-line">{sheet.note}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
             <span className="rounded-full border-2 border-outline bg-highlight px-3 py-0.5 font-bold text-[#2b1d12]">{open === 0 ? 'Every place is taken.' : `${open} ${open === 1 ? 'place' : 'places'} still open`}</span>
-            <a className="font-bold text-link hover:underline underline-offset-4" href={`/s/${slug}/calendar.ics`} download>Add to Calendar</a>
+            <a className="inline-flex min-h-11 items-center font-bold text-link hover:underline underline-offset-4" href={`/s/${slug}/calendar.ics`} download>Add to Calendar</a>
           </div>
         </section>
 

@@ -17,7 +17,7 @@ export function Header({ action = true }: { action?: boolean }) {
         <Mark />
         Pitch in
       </Link>
-      {action ? <Link href="/" className="text-[15px] font-bold text-link underline-offset-4 hover:underline">New sheet</Link> : null}
+      {action ? <Link href="/" className="inline-flex min-h-11 items-center text-[15px] font-bold text-link underline-offset-4 hover:underline">New sheet</Link> : null}
     </header>
   );
 }
