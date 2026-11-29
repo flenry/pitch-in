@@ -13,7 +13,7 @@ export function Mark({ className = 'size-7' }: { className?: string }) {
 export function Header({ action = true }: { action?: boolean }) {
   return (
     <header className="mx-auto flex h-16 max-w-[680px] items-center justify-between px-5">
-      <Link href="/" className="flex min-h-11 items-center gap-2 rounded-full text-[18px] font-extrabold tracking-tight focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60">
+      <Link href="/" className="flex min-h-11 items-center gap-2 rounded-full text-[18px] font-extrabold tracking-tight">
         <Mark />
         Pitch in
       </Link>

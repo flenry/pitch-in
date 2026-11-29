@@ -17,13 +17,36 @@ export async function expectAccessible(page: Page, screen: string) {
     for (let i = 0; i < count; i++) {
       const control = page.locator('a, button:not([disabled]), input:not([type=hidden]), select, textarea').nth(i);
       if (!(await control.isVisible())) continue;
+      await page.keyboard.press('Tab'); // real keyboard focus, so :focus-visible applies
       await control.focus();
       await page.waitForTimeout(200);
+      problems.push(...(await focusIndicator(page)).map((p) => `${colorScheme}, focused: ${p}`));
       problems.push(...(await audit(page, true)).map((p) => `${colorScheme}, focused: ${p}`));
     }
   }
   await page.emulateMedia({ colorScheme: null });
   expect([...new Set(problems)], `${screen}: accessibility problems`).toEqual([]);
+}
+
+/**
+ * The house focus style: the focused control has a solid ink outline (>= 2px), or it sits in a list row that shows
+ * an inset ink outline. Anything else (browser default blue, translucent rings, no indicator) is reported.
+ */
+function focusIndicator(page: Page) {
+  return page.evaluate(() => {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el || el === document.body) return [];
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--outline').trim();
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    const norm = (c: string) => { ctx.fillStyle = '#000'; ctx.fillStyle = c; return ctx.fillStyle; };
+    const cs = getComputedStyle(el);
+    const outlined = cs.outlineStyle === 'solid' && parseFloat(cs.outlineWidth) >= 2 && norm(cs.outlineColor) === norm(ink);
+    const row = el.closest('[class*="focus-within:shadow"]');
+    const rowShadow = row ? getComputedStyle(row).boxShadow : '';
+    const inRow = Boolean(row) && /inset/.test(rowShadow) && rowShadow.includes(norm(ink).startsWith('#') ? (() => { const h = norm(ink); return `rgb(${parseInt(h.slice(1, 3), 16)}, ${parseInt(h.slice(3, 5), 16)}, ${parseInt(h.slice(5, 7), 16)})`; })() : ink);
+    const name = (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 32);
+    return outlined || inRow ? [] : [`focus indicator not ink (${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}): ${name}`];
+  });
 }
 
 function audit(page: Page, focusedOnly = false) {
