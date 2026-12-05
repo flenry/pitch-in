@@ -88,7 +88,7 @@ function audit(page: Page, focusedOnly = false) {
     const opacity = (el: Element) => { let o = 1; for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity); return o; };
     const ratio = (fg: string, el: Element) => { const c = rgba(fg); const f = [c[0], c[1], c[2], c[3] * opacity(el)] as const; const bg = painted(el); const fgc = [f[0] * f[3] + bg[0]! * (1 - f[3]), f[1] * f[3] + bg[1]! * (1 - f[3]), f[2] * f[3] + bg[2]! * (1 - f[3])]; const a = lum(fgc), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
     const visible = (e: Element) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.opacity !== '0'; };
-    const name = (e: Element) => (e.getAttribute('aria-label') || e.textContent || (e as HTMLInputElement).placeholder || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 32);
+    const name = (e: Element) => (e.getAttribute('data-link') || e.getAttribute('aria-label') || e.textContent || (e as HTMLInputElement).placeholder || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 32);
     // Drawn symbols count too. In each inline SVG, a shape that covers most of the icon is its backdrop; every
     // other shape (the glyph) must reach 4.5:1 against the backdrop directly behind it, or against the page.
     const flat = (c: readonly number[], bg: number[]) => [c[0]! * c[3]! + bg[0]! * (1 - c[3]!), c[1]! * c[3]! + bg[1]! * (1 - c[3]!), c[2]! * c[3]! + bg[2]! * (1 - c[3]!)];
@@ -125,6 +125,8 @@ function audit(page: Page, focusedOnly = false) {
       // Disabled controls are measured like any other: the house rule has no exemption for them.
       const ownText = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim());
       if (ownText) { const r = ratio(getComputedStyle(el).color, el); if (r < 4.5) out.push(`text ${r.toFixed(2)}: ${name(el)}`); }
+      // Text must be shown in full: nothing cut off by an ellipsis or a hidden overflow.
+      if (ownText && !focusedOnly && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') out.push(`clipped text: ${name(el)}`);
       if ((el as HTMLInputElement).placeholder && !(el as HTMLInputElement).value) { const r = ratio(getComputedStyle(el, '::placeholder').color, el); if (r < 4.5) out.push(`placeholder ${r.toFixed(2)}: ${name(el)}`); }
       if (el.matches('input[type=date], input[type=time]')) { const r = ratio(getComputedStyle(el).color, el); if (r < 4.5) out.push(`field text ${r.toFixed(2)}: ${name(el)}`); }
     }
