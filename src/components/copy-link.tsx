@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Row } from '@/factory/ui/group';
 
-/** A link as a list row: what it is, the address as plain text, and a 44px Copy action. */
+/** A link as a list row: what it is, the whole address as plain wrapping text, and a 44px Copy action. */
 export function CopyLink({ label, url }: { label: string; url: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -15,7 +15,7 @@ export function CopyLink({ label, url }: { label: string; url: string }) {
       </button>
     }>
       <p className="text-[15px]">{label}</p>
-      <p data-link={label} className="truncate text-[13px] text-muted-foreground select-all">{url}</p>
+      <p data-link={label} className="text-[13px] break-all text-muted-foreground select-all">{url}</p>
     </Row>
   );
 }
