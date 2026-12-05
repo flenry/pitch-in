@@ -125,8 +125,9 @@ function audit(page: Page, focusedOnly = false) {
       // Disabled controls are measured like any other: the house rule has no exemption for them.
       const ownText = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim());
       if (ownText) { const r = ratio(getComputedStyle(el).color, el); if (r < 4.5) out.push(`text ${r.toFixed(2)}: ${name(el)}`); }
-      // Text must be shown in full: nothing cut off by an ellipsis or a hidden overflow.
-      if (ownText && !focusedOnly && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') out.push(`clipped text: ${name(el)}`);
+      // Text must be shown in full: nothing cut off by an ellipsis or a hidden overflow. Screen-reader-only
+      // labels (1px boxes) are hidden on purpose and skipped.
+      if (ownText && !focusedOnly && el.getBoundingClientRect().width > 4 && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') out.push(`clipped text: ${name(el)}`);
       if ((el as HTMLInputElement).placeholder && !(el as HTMLInputElement).value) { const r = ratio(getComputedStyle(el, '::placeholder').color, el); if (r < 4.5) out.push(`placeholder ${r.toFixed(2)}: ${name(el)}`); }
       if (el.matches('input[type=date], input[type=time]')) { const r = ratio(getComputedStyle(el).color, el); if (r < 4.5) out.push(`field text ${r.toFixed(2)}: ${name(el)}`); }
     }
