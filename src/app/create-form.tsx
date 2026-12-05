@@ -39,7 +39,7 @@ export function CreateForm() {
               <Stepper name="slotCapacity" label={`Slot ${i + 1} places`} min={1} max={50} defaultValue={row.capacity} />
               <button type="button" aria-label={`Remove slot ${i + 1}`} disabled={rows.length === 1}
                 onClick={() => setRows(rows.filter((r) => r.key !== row.key))}
-                className="flex size-11 items-center justify-center rounded-full text-destructive transition-opacity hover:bg-destructive/10 disabled:opacity-0">
+                className="flex size-11 items-center justify-center rounded-full text-destructive hover:bg-destructive/10 disabled:invisible">
                 <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" /><rect x="5.5" y="9.1" width="9" height="1.8" rx=".9" fill="#fff" /></svg>
               </button>
             </div>
@@ -50,7 +50,7 @@ export function CreateForm() {
         <Row className="py-1">
           <button type="button" disabled={rows.length >= 30}
             onClick={() => { setRows([...rows, { label: '', capacity: 1, key: nextKey }]); setNextKey(nextKey + 1); }}
-            className="flex min-h-11 items-center gap-2 text-[17px] font-bold text-link disabled:opacity-40">
+            className="flex min-h-11 items-center gap-2 text-[17px] font-bold text-link disabled:text-muted-foreground">
             <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" /><path d="M10 5.5v9M5.5 10h9" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
             Add Slot
           </button>

@@ -3,7 +3,7 @@ import { cn } from './cn';
 
 /** Text fields: white, ink outline, 44px+, 17px text so iOS never zooms; ink focus outline outside the field. */
 export const fieldClass =
-  'block w-full rounded-[14px] border-2 border-outline bg-surface px-3.5 text-[17px] text-foreground placeholder:text-muted-foreground transition-shadow disabled:opacity-50';
+  'block w-full rounded-[14px] border-2 border-outline bg-surface px-3.5 text-[17px] text-foreground placeholder:text-muted-foreground transition-shadow disabled:border-border disabled:bg-fill disabled:text-muted-foreground';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cn(fieldClass, 'h-12', className)} {...props} />;
