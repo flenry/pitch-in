@@ -7,4 +7,3 @@ body {
 }
 
 input[type='date'], input[type='time'] { font: inherit; }
-input[type='date']::-webkit-calendar-picker-indicator, input[type='time']::-webkit-calendar-picker-indicator { opacity: 0.5; }

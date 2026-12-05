@@ -2,8 +2,8 @@ import { expect, type Page } from '@playwright/test';
 
 /**
  * Hosted accessibility gate, run on every screen of the core journey in light AND dark mode, at rest AND with
- * each control focused: every control at least 44px tall, every piece of text (including placeholders, links
- * and disabled controls) at least 4.5:1 against what is actually painted behind it. Added after independent verification found
+ * each control focused: every control at least 44px tall, every piece of text (including placeholders, links,
+ * disabled controls and drawn icons) at least 4.5:1 against what is actually painted behind it. Added after independent verification found
  * these classes of defect three rounds running; it checks the class, not the instances.
  */
 export async function expectAccessible(page: Page, screen: string) {
@@ -89,6 +89,31 @@ function audit(page: Page, focusedOnly = false) {
     const ratio = (fg: string, el: Element) => { const c = rgba(fg); const f = [c[0], c[1], c[2], c[3] * opacity(el)] as const; const bg = painted(el); const fgc = [f[0] * f[3] + bg[0]! * (1 - f[3]), f[1] * f[3] + bg[1]! * (1 - f[3]), f[2] * f[3] + bg[2]! * (1 - f[3])]; const a = lum(fgc), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
     const visible = (e: Element) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.opacity !== '0'; };
     const name = (e: Element) => (e.getAttribute('aria-label') || e.textContent || (e as HTMLInputElement).placeholder || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 32);
+    // Drawn symbols count too. In each inline SVG, a shape that covers most of the icon is its backdrop; every
+    // other shape (the glyph) must reach 4.5:1 against the backdrop directly behind it, or against the page.
+    const flat = (c: readonly number[], bg: number[]) => [c[0]! * c[3]! + bg[0]! * (1 - c[3]!), c[1]! * c[3]! + bg[1]! * (1 - c[3]!), c[2]! * c[3]! + bg[2]! * (1 - c[3]!)];
+    const against = (fg: number[], bg: number[]) => { const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+    if (!focusedOnly) {
+      for (const svg of document.querySelectorAll('svg')) {
+        if (!visible(svg)) continue;
+        const area = svg.getBoundingClientRect().width * svg.getBoundingClientRect().height;
+        const owner = svg.closest('a, button, label, h1, h2, p, div') ?? svg;
+        let backdrop = painted(svg);
+        for (const shape of svg.querySelectorAll('path, rect, circle, ellipse, line, polyline, polygon')) {
+          const cs = getComputedStyle(shape);
+          const box = shape.getBoundingClientRect();
+          const fade = opacity(shape);
+          const fill = cs.fill !== 'none' ? rgba(cs.fill) : null;
+          if (fill && box.width * box.height >= 0.6 * area) { backdrop = flat([fill[0], fill[1], fill[2], fill[3] * Number(cs.fillOpacity) * fade], backdrop); continue; }
+          const stroke = cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0 ? rgba(cs.stroke) : null;
+          for (const [paint, alpha] of [[fill, Number(cs.fillOpacity)], [stroke, Number(cs.strokeOpacity)]] as const) {
+            if (!paint) continue;
+            const r = against(flat([paint[0], paint[1], paint[2], paint[3] * alpha * fade], backdrop), backdrop);
+            if (r < 4.5) out.push(`icon ${r.toFixed(2)}: ${name(owner)}`);
+          }
+        }
+      }
+    }
     const focusRoot = document.activeElement?.closest('[class*="focus-within"]') ?? document.activeElement;
     const scope = focusedOnly && focusRoot ? [focusRoot, ...focusRoot.querySelectorAll('*')] : [...document.querySelectorAll('body *')];
 

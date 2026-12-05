@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { cn } from './cn';
+import { ChevronDown } from './icons';
 
 /** Text fields: white, ink outline, 44px+, 17px text so iOS never zooms; ink focus outline outside the field. */
 export const fieldClass =
@@ -13,10 +14,14 @@ export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
   return <textarea className={cn(fieldClass, 'min-h-20 py-2.5', className)} {...props} />;
 }
 
+/** Select with a chevron that follows the theme. `className` sizes the wrapper (for example `flex-1`). */
 export function Select({ className, ...props }: ComponentProps<'select'>) {
-  return <select className={cn(fieldClass, 'h-12 appearance-none bg-[length:12px] bg-[right_14px_center] bg-no-repeat pr-9', className)}
-    style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a6656' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\")" }}
-    {...props} />;
+  return (
+    <span className={cn('relative block', className)}>
+      <select className={cn(fieldClass, 'h-12 appearance-none pr-10')} {...props} />
+      <ChevronDown className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted-foreground" />
+    </span>
+  );
 }
 
 export function Label({ className, ...props }: ComponentProps<'label'>) {
