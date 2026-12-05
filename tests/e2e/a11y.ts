@@ -50,6 +50,19 @@ function focusIndicator(page: Page) {
   });
 }
 
+/** The bundled house typeface actually loaded and is what headings render in (not a silent fallback). */
+export async function expectHouseTypeface(page: Page) {
+  const type = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const heading = document.querySelector('h1') ?? document.body;
+    return {
+      first: getComputedStyle(heading).fontFamily.split(',')[0]!.replace(/["']/g, '').trim(),
+      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, '') === 'Nunito Variable' && f.status === 'loaded'),
+    };
+  });
+  expect(type, 'house typeface').toEqual({ first: 'Nunito Variable', loaded: true });
+}
+
 function audit(page: Page, focusedOnly = false) {
   return page.evaluate((focusedOnly) => {
     const out: string[] = [];

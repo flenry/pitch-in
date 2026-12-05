@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectAccessible } from './a11y';
+import { expectAccessible, expectHouseTypeface } from './a11y';
 
 // Core journey (PRODUCT.md): runs against the candidate release and the live site. Each run creates its own
 // sheet, so reruns never collide. Sheet creation is limited per address, so keep sheet creation to one per run.
@@ -8,6 +8,7 @@ test('organiser creates a sheet; a parent signs up, swaps and cancels; the organ
 
   // G1: create a sheet with two slots (the form starts with Bake stall ×2 and Tidy up ×1).
   await page.goto('/');
+  await expectHouseTypeface(page);
   await expectAccessible(page, 'create');
   await page.getByLabel('Title').fill(title);
   await page.getByLabel('Date').fill('2030-03-14');
